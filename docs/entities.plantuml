@@ -1,0 +1,28 @@
+@startuml
+    
+    class Hunter{
+        String name
+        int hunterRank  
+        int masterRank
+    } 
+    class Party{
+        int membersLimit
+        void roulettePerParty()
+        void roulettePerHunter()
+    }
+    class Weapon
+    class Element
+    class Roulette{
+        void roll()
+    }
+
+    Party *--- "1..4" Hunter 
+    Weapon o--- "1..2" Element
+    Roulette *--- Element
+    
+    Party --- PartyManager
+    Roulette --- PartyManager
+    Party *--- Roulette
+    Hunter *--- Weapon
+
+@enduml
